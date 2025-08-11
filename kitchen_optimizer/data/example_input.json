@@ -1,0 +1,74 @@
+{
+  "orders": [
+    {
+      "order_id": "order_1",
+      "arrival_time": 0,
+      "items": [
+        {
+          "item_id": "ff_1",
+          "name": "French Fries",
+          "preparation_time": 3,
+          "spoilage_time": 15,
+          "quantity": 2
+        },
+        {
+          "item_id": "ks_1",
+          "name": "Kale Salad",
+          "preparation_time": 5,
+          "spoilage_time": 30,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "order_id": "order_2",
+      "arrival_time": 2,
+      "items": [
+        {
+          "item_id": "ice_2",
+          "name": "Ice",
+          "preparation_time": 1,
+          "spoilage_time": 5,
+          "quantity": 3
+        },
+        {
+          "item_id": "ff_2",
+          "name": "French Fries",
+          "preparation_time": 3,
+          "spoilage_time": 15,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "order_id": "order_3",
+      "arrival_time": 5,
+      "items": [
+        {
+          "item_id": "ks_3",
+          "name": "Kale Salad",
+          "preparation_time": 5,
+          "spoilage_time": 30,
+          "quantity": 2
+        },
+        {
+          "item_id": "ice_3",
+          "name": "Ice",
+          "preparation_time": 1,
+          "spoilage_time": 5,
+          "quantity": 1
+        },
+        {
+          "item_id": "ff_3",
+          "name": "French Fries",
+          "preparation_time": 3,
+          "spoilage_time": 15,
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "kitchen_params": {
+    "num_stations": 3
+  }
+}
