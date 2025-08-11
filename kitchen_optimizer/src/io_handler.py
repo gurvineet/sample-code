@@ -207,3 +207,60 @@ Examples:
     )
     
     return parser
+
+
+def read_input_file(filepath: str):
+    """Simple wrapper to read input file."""
+    return InputParser.load_from_file(Path(filepath))
+
+
+def write_output_file(filepath: str, data: dict):
+    """Simple wrapper to write output file."""
+    OutputFormatter.save_to_file(data, Path(filepath))
+
+
+def format_output_for_console(data: dict) -> str:
+    """Format output for console display."""
+    lines = []
+    lines.append("\n" + "=" * 50)
+    lines.append("KITCHEN WORKFLOW OPTIMIZATION RESULTS")
+    lines.append("=" * 50)
+    
+    metrics = data['metrics']
+    summary = data['summary']
+    
+    lines.append("\nOrder Processing:")
+    lines.append(f"  - Algorithm: {summary.get('algorithm', 'unknown')}")
+    lines.append(f"  - Completed Orders: {summary['success_rate']}")
+    lines.append(f"  - Average Completion Time: {metrics['average_completion_time']:.1f} minutes")
+    lines.append(f"  - Total Processing Time: {metrics['total_time']:.1f} minutes")
+    
+    lines.append("\nEfficiency Metrics:")
+    lines.append(f"  - Total Waste: {metrics['total_waste']} items")
+    lines.append(f"  - Station Utilization: {metrics['station_utilization']:.1%}")
+    lines.append(f"  - Efficiency Score: {summary['efficiency_score']}/100")
+    
+    # Add adaptive scheduler metrics if available
+    if 'item_success_rate' in summary:
+        lines.append("\nAdaptive Scheduler Metrics:")
+        lines.append(f"  - Item Success Rate: {summary['item_success_rate']}")
+        lines.append(f"  - Order Success Rate: {summary['order_success_rate']}")
+        lines.append(f"  - High Risk Items Saved: {summary['high_risk_items_saved']}")
+        lines.append(f"  - Failed Items: {metrics.get('failed_items', 0)}")
+        lines.append(f"  - Partially Completed Orders: {metrics.get('partially_completed_orders', 0)}")
+    
+    lines.append("\nSchedule Details:")
+    lines.append(f"  - Total Schedule Entries: {len(data['schedule'])}")
+    
+    # Show first few schedule entries
+    if data['schedule']:
+        lines.append("\n  First 5 Schedule Entries:")
+        for i, entry in enumerate(data['schedule'][:5], 1):
+            lines.append(f"    {i}. Station {entry['station_id']}: {entry['item_name']} "
+                        f"({entry['start_time']:.1f}-{entry['end_time']:.1f} min) "
+                        f"for {entry['order_id']}")
+        if len(data['schedule']) > 5:
+            lines.append(f"    ... and {len(data['schedule']) - 5} more entries")
+    
+    lines.append("=" * 50)
+    return "\n".join(lines)

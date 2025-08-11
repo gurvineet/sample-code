@@ -38,6 +38,14 @@ class OrderItem:
     preparation_start_time: Optional[float] = None
     preparation_end_time: Optional[float] = None
     
+    def __hash__(self):
+        return hash((self.item.item_id, self.order_id))
+    
+    def __eq__(self, other):
+        if not isinstance(other, OrderItem):
+            return False
+        return self.item.item_id == other.item.item_id and self.order_id == other.order_id
+    
     @property
     def spoilage_deadline(self) -> Optional[float]:
         """Calculate when this item will spoil after preparation."""
@@ -78,6 +86,14 @@ class Station:
     station_id: int
     current_item: Optional[OrderItem] = None
     busy_until: float = 0.0
+    
+    def __hash__(self):
+        return hash(self.station_id)
+    
+    def __eq__(self, other):
+        if not isinstance(other, Station):
+            return False
+        return self.station_id == other.station_id
     
     def is_available(self, current_time: float) -> bool:
         """Check if the station is available at the given time."""
